@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  identity-server:
+    build:
+      context: ./is-config/
+      dockerfile: Dockerfile
+    ports:
+      - "9443:9443"
+    develop:
+      watch:
+        - action: rebuild
+          path: ./is-config/
