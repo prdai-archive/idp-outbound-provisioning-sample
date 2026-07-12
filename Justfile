@@ -1,2 +1,5 @@
 start:
-  docker compose up --build --watch -D
+  docker compose up --build -d
+
+start-watch:
+  docker compose up --build --watch
