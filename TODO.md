@@ -1,0 +1,1 @@
+- automate the workflow of the application creation and the client id and uri injection for the app/

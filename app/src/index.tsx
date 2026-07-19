@@ -4,11 +4,12 @@ import { Header } from './components/Header.jsx';
 import { Home } from './pages/Home/index.jsx';
 import { NotFound } from './pages/_404.jsx';
 import './style.css';
+import { AsgardeoProvider } from '@asgardeo/react'
+import { StrictMode } from 'preact/compat';
 
 export function App() {
 	return (
 		<LocationProvider>
-			<Header />
 			<main>
 				<Router>
 					<Route path="/" component={Home} />
@@ -23,6 +24,14 @@ if (typeof window !== 'undefined') {
 	hydrate(<App />, document.getElementById('app'));
 }
 
-export async function prerender(data) {
-	return await ssr(<App {...data} />);
+export async function prerender(data: any) {
+	return await ssr(
+    <StrictMode>
+    <AsgardeoProvider
+        clientId="H_flpnI_YNFVWKLcNnbinxwKVPMa"
+        baseUrl="https://localhost:9443">
+        <App {...data} />
+    </AsgardeoProvider>
+    </StrictMode>
+  );
 }
